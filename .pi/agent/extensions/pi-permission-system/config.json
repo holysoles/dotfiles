@@ -72,10 +72,12 @@
       "awk -i *": "ask",
       "mktemp *": "allow",
       "readelf *": "allow",
+      "pandoc *": "allow",
       "bash -n *": "allow",
       ":": "allow",
 
       "pi *--help": "allow",
+      "pi --version": "allow",
 
       "git *": "ask",
       "git log *": "allow",
@@ -169,6 +171,7 @@
       "rtk oc adm top *": "allow",
       "rtk kubectl *": "ask",
       "rtk kubectl get *": "allow",
+      "rtk kubectl describe *": "allow",
       "rtk kubectl logs *": "allow",
       "rtk pulumi *": "deny",
 
@@ -303,10 +306,12 @@
       "npm pack --dry-run *": "allow",
       "npm pkg get *": "allow",
 
-      "pi --version": "allow",
-
       "hugo --quiet --destination /tmp/*": "allow",
-      "hugo version": "allow"
+      "hugo version": "allow",
+
+      "pdfinfo *": "allow",
+      "pdftotext *": "allow",
+      "pdftoppm *": "allow"
 
     },
     "external_directory": {
