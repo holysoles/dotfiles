@@ -97,6 +97,16 @@
           "provider": "openai",
           "id": "gpt-5.6-terra"
         }
+      },
+      "cheap-worker": {
+        "private": {
+          "provider": "enmaas",
+          "id": "rits/zai-org/glm-5-3"
+        },
+        "public": {
+          "provider": "openai",
+          "id": "gpt-6-luna"
+        }
       }
     }
   },

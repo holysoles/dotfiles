@@ -197,6 +197,8 @@ function pi-safe() {
   bwrap \
   --ro-bind / / \
   --bind ~/.pi ~/.pi \
+  --bind ~/.pi-lens ~/.pi-lens \
+  --bind ~/.plannotator ~/.plannotator \
   --dev-bind /dev/null /dev/null \
   --dev-bind /dev/urandom /dev/urandom \
   --tmpfs /tmp \
