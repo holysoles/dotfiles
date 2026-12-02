@@ -1,4 +1,8 @@
 {
+  "yoloMode": false,
+  "permissionReviewLog": true,
+  "debugLog": false,
+  "doublePressToConfirm": false,
   "permission": {
     "*": "allow",
     "path": {
@@ -75,6 +79,7 @@
       "pandoc *": "allow",
       "bash -n *": "allow",
       ":": "allow",
+      "unshare *": "allow",
 
       "pi *--help": "allow",
       "pi --version": "allow",
@@ -90,6 +95,7 @@
       "git branch --show-current": "allow",
       "git branch -avv": "allow",
       "git tag --list *": "allow",
+      "git merge-base *": "allow",
       "git checkout -- *": "allow",
       "git switch *": "allow",
       "git ls-files *": "allow",
@@ -100,6 +106,7 @@
       "git check-ignore *": "allow",
       "git rev-parse *": "allow",
       "git rev-list *": "allow",
+      "git symbolic-ref *": "allow",
       "git grep *": "allow",
       "git remote -v": "allow",
       "git remote get-url *": "allow",
@@ -271,8 +278,11 @@
       "promtool check *": "allow",
       "pytest *": "allow",
       "python3 -m unittest discover *": "allow",
+      "python --version": "allow",
       "ruff *": "allow",
       "uvx ruff*": "allow",
+      "uv run pytest *": "allow",
+      "uv run rtk *": "allow",
       "uv --version": "allow",
       "black *": "allow",
       "prettier *": "allow",
@@ -285,6 +295,7 @@
       "go doc *": "allow",
       "go list *": "allow",
       "go tool pprof *": "allow",
+      "golangci-lint *": "allow",
       "cargo fmt *": "allow",
       "cargo check *": "allow",
       "cargo test *": "allow",
