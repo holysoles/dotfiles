@@ -5,11 +5,13 @@ description: >-
   infrastructure, debugging, and account investigations. Verify current guidance
   with AWS documentation and load the relevant AWS skill before proceeding.
 ---
-
 # AWS
 
+## Docs
+
 - Follow the project's instructions if they conflict with this guidance.
-- Use Pi's `codemode` to access AWS MCP tools. Discover them with
+- Use AWS MCP for documentation. Do not call `describeNamespace("mcp__aws_mcp")`.
+  Use Pi's `codemode` to discover documentation tools with
   `searchTools("AWS documentation search agent_skills")`. If that returns no
   matches, inspect `ALL_TOOLS` for AWS/documentation-related names or
   descriptions; don't assume a fixed namespace or tool-name prefix. Use
@@ -22,6 +24,13 @@ description: >-
   documentation over memory.
 - Verify uncertain details against current AWS documentation. Separate confirmed
   evidence from hypotheses, and say what remains unverified.
+  complete records before interpreting them. Paginate and cover relevant regions
+  and scopes before reporting totals or absence; state any limits in coverage.
+## Actions
+
+- Use the `aws` CLI for live AWS queries. For ROSA accounts, authenticate with
+  `rosa-login` and verify the target account and region before querying. Default
+  to read-only operations.
 - For investigations, inspect runtime configuration and primary records. Read
   complete records before interpreting them. Paginate and cover relevant regions
   and scopes before reporting totals or absence; state any limits in coverage.
@@ -31,3 +40,4 @@ description: >-
   Manager `get-secret-value` or `batch-get-secret-value`, or access its agent
   daemon directly. Use `{{resolve:secretsmanager:secret-id:SecretString:json-key}}`
   with `asm-exec` so secrets resolve at runtime without entering context.
+

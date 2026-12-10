@@ -127,6 +127,7 @@
       "oc describe *": "allow",
       "oc list *": "allow",
       "oc logs *": "allow",
+      "oc rollout history *": "allow",
       "oc adm top *": "allow",
       "oc adm inspect *": "allow",
       "oc adm upgrade": "allow",
@@ -164,6 +165,7 @@
       "osdctl cloudtrail write-events *": "allow",
       "osdctl alert list *": "allow",
       "osdctl cluster etcd-health-check *": "allow",
+      "osdctl hcp status *": "allow",
 
       "rh-aws-saml-login --help": "allow",
       "rosa describe cluster *": "allow",
@@ -209,6 +211,7 @@
       "aws cloudwatch describe*": "allow",
 
       "pd *--help": "allow",
+      "pd auth status": "allow",
       "pd rest get *": "allow",
       "pd incident log *": "allow",
       "pd incident list *": "allow",
@@ -220,6 +223,7 @@
       "pd ep list *": "allow",
 
       "slackcli *": "ask",
+      "slackcli *--help": "ask",
       "slackcli auth list *": "allow",
       "slackcli auth whoami": "allow",
       "slackcli logs show *": "allow",

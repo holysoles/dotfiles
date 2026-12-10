@@ -146,6 +146,21 @@ OCM_URL=https://api.openshift.com ocm get /api/clusters_mgmt/v1/clusters \
 Adjust the requested size and paginate if the filtered cluster set exceeds it.
 `version.raw_id` gives the plain OCP version (for example, `4.20.17`).
 
+### CCS cluster AWS support-role access
+
+For a CCS cluster, use Backplane to request temporary credentials for the cluster's
+AWS support role. The command accepts an OCM cluster ID, external ID, or name; keep
+the credentials in the shell and verify the resulting account and role:
+
+```sh
+eval "$(ocm backplane cloud credentials "${CLUSTER_ID}" -o env)"
+aws sts get-caller-identity
+```
+
+This is distinct from `osdctl account cli`, which assumes
+`OrganizationAccountAccessRole` for management-account access. Access depends on
+Backplane authorization and the cluster's support-role configuration.
+
 ### Management-cluster AWS access
 
 `ocm backplane cloud credentials` may not have the
