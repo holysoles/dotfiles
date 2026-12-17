@@ -127,6 +127,8 @@ osdctl servicelog post -q "managed='true' and state is 'ready'" -t template.json
 
 Use `-p KEY=VALUE` to fill template placeholders, and confirm the template's stated cause applies before posting. Review dry-run output and matched clusters before dropping `--dry-run`.
 
+Template files with pre-approved messages can be found in https://github.com/openshift/managed-notifications
+
 ### HCP upgrade
 
 ```bash

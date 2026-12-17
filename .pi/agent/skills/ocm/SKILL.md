@@ -96,13 +96,17 @@ ocm config set url https://api.openshift.com
 
 ### Deleted cluster check
 
-Deleted clusters return 404 from Clusters Management, but their subscription may remain:
+Deleted clusters return 404 from Clusters Management, but their subscription may remain.
+The script searches `/subscriptions` first, then `/deleted_subscriptions` if no match is found.
 
 ```sh
-~/.pi/agent/skills/ocm/scripts/cluster-history.sh <OCM_CLUSTER_ID>
+~/.pi/agent/skills/ocm/scripts/cluster-history.sh <OCM_CLUSTER_ID|EXACT_CLUSTER_NAME>
 ```
 
-For deprovisioned clusters, `updated_at` is an estimate—not a confirmed deletion time.
+For deprovisioned records in `/subscriptions`, `deprovisioned_at_estimate` comes from
+`updated_at` and is not a confirmed deletion time. For archived records,
+`archive_created_at` is the archive record's creation time, not the cluster's
+creation or deprovisioning time.
 
 ```sh
 # List clusters (all columns by default)
@@ -220,6 +224,21 @@ ocm list upgradepolicies -c mycluster
 # Users
 ocm list users -c mycluster
 ```
+
+#### Upgrade attribution (ROSA HCP)
+
+While an upgrade policy exists, inspect its `schedule_type`, `upgrade_type`, and
+`creation_timestamp`:
+
+```sh
+ocm get "/api/clusters_mgmt/v1/clusters/${CLUSTER_ID}/control_plane/upgrade_policies"
+osdctl servicelog list -C "$CLUSTER_ID" --all-messages --internal -o json
+```
+
+Treat service-log `username` on user actions as evidence; `created_by` may only
+identify the service that emitted the log. Completed policies may disappear. For
+definitive requester attribution, correlate policy creation with OCM/API audit logs;
+service logs alone may not identify who scheduled it.
 
 ### Create / Edit Resources
 
