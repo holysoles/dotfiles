@@ -122,6 +122,10 @@ if [ "$WORK" == "true" ]; then
     alias ocmb='ocm-backplane'
     alias ocmbe='ocm-backplane elevate -n --'
     alias ocmc="ocm-container"
+    alias rhb="rosa-boundary"
+    alias rhbl="rosa-boundary login"
+    alias rhbc="rosa-boundary session create"
+    alias rhbuo="rosa-boundary config use-profile"
 else
     alias oclaude='ollama launch claude --'
 fi
@@ -141,6 +145,9 @@ function mkcd() {
 }
 function find-dupes() {
     find . ! -empty -type f -exec md5sum {} + | sort | uniq -w32 -dD
+}
+function phone() {
+    scrcpy -b16m --new-display=/160 --stay-awake --turn-screen-off --fullscreen --vd-desktop-mode -x
 }
 import-ovpn() {
   if [[ $# -lt 1 || $# -gt 2 ]]; then
@@ -250,19 +257,6 @@ fzf() {
 if command -v kubectl > /dev/null; then
     export KUBE_INSTALLED="kubectl"
 
-    # lazy load kubectl completions
-    kubectl() {
-        unset -f kubectl
-        command kubectl "$@"
-        local ret=$?
-        if [[ -z $KUBECTL_COMPLETE ]]; then
-            . <(command kubectl completion bash)
-            complete -o default -F __start_kubectl k
-            export KUBECTL_COMPLETE=1
-        fi
-        return $ret
-    }
-
     # cant lazy load these since needed for prompt
     _kube_contexts() {
       local curr_arg;
@@ -317,11 +311,35 @@ if [ "$WORK" == "true" ]; then
             fi
             return $ret
         }
+        rosa-boundary(){
+            unset -f rosa-boundary
+            command rosa-boundary "$@"
+            local ret=$?
+            if [[ -z $ROSA_BOUNDARY_COMPLETE ]]; then
+                . <(rosa-boundary completion bash)
+                complete -o default -F __start_rosa-boundary rhb
+                export ROSA_BOUNDARY_COMPELTE=1
+            fi
+            return $ret
+        }
     fi
     if command -v aws_completer > /dev/null; then
         complete -C aws_completer aws
     fi
 else
+    # lazy load kubectl completions
+    kubectl() {
+        unset -f kubectl
+        command kubectl "$@"
+        local ret=$?
+        if [[ -z $KUBECTL_COMPLETE ]]; then
+            . <(command kubectl completion bash)
+            complete -o default -F __start_kubectl k
+            export KUBECTL_COMPLETE=1
+        fi
+        return $ret
+    }
+
     if command -v flux > /dev/null; then
         # lazy load flux completions
         flux() {
