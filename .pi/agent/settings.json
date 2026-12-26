@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.6.0",
   "theme": "dark",
   "defaultProvider": "fallback",
   "defaultModel": "gpt-6-luna",
@@ -111,9 +111,9 @@
     }
   },
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
-    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "42.2.1",
-    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.2",
-    "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.8.4"
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.91.0",
+    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "58.1.0",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.9.0",
+    "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.10.0"
   }
 }
