@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.6.0",
+  "lastChangelogVersion": "1.10.0",
   "theme": "dark",
   "defaultProvider": "fallback",
   "defaultModel": "gpt-6-luna",
@@ -8,7 +8,6 @@
     "+codemode"
   ],
   "hideThinkingBlock": true,
-  "showCacheMissNotices": true,
   "packages": [
     "npm:@plannotator/pi-extension",
     "npm:@dietrichgebert/ponytail",
@@ -59,6 +58,7 @@
     },
     "models": {
       "gpt-6.2-sol": {
+        "syncPromptCache": true,
         "private": {
           "provider": "enmaas",
           "id": "gpt-6.2-sol"
@@ -69,6 +69,7 @@
         }
       },
       "gpt-6-luna": {
+        "syncPromptCache": true,
         "private": {
           "provider": "enmaas",
           "id": "gpt-6-luna"
@@ -79,6 +80,7 @@
         }
       },
       "gpt-6.2-astra": {
+        "syncPromptCache": true,
         "private": {
           "provider": "enmaas",
           "id": "gpt-6.2-astra"
@@ -89,6 +91,7 @@
         }
       },
       "gpt-5.6-terra": {
+        "syncPromptCache": true,
         "private": {
           "provider": "enmaas",
           "id": "gpt-5.6-terra"
@@ -115,5 +118,11 @@
     "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "58.1.0",
     "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.9.0",
     "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.10.0"
+  },
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
   }
 }
